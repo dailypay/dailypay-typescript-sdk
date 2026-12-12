@@ -107,6 +107,7 @@ export function setJobsListData(
       filterPersonId?: string | undefined;
       filterOrganizationId?: string | undefined;
       filterBy?: string | undefined;
+      include?: string | undefined;
     },
   ],
   data: JobsListQueryData,
@@ -126,6 +127,7 @@ export function invalidateJobsList(
       filterPersonId?: string | undefined;
       filterOrganizationId?: string | undefined;
       filterBy?: string | undefined;
+      include?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

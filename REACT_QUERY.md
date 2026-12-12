@@ -62,6 +62,7 @@ import { useJobsRead } from "@dailypay/dailypay/react-query/jobsRead.js";
 export function Example() {
   const { data, error, status } = useJobsRead({
     jobId: "aa860051-c411-4709-9685-c1b716df611b",
+    include: "earnings_balance_accounts",
   });
 
   // Render the UI here...
@@ -82,6 +83,7 @@ export function ExampleWithOptions() {
   const { data, error, status } = useJobsRead(
     {
       jobId: "aa860051-c411-4709-9685-c1b716df611b",
+      include: "earnings_balance_accounts",
     },
     {
       // TanStack Query options:
@@ -297,6 +299,7 @@ export function App() {
 function Example() {
   const { data } = useJobsReadSuspense({
     jobId: "aa860051-c411-4709-9685-c1b716df611b",
+    include: "earnings_balance_accounts",
   });
 
   // Render the UI here...
@@ -334,6 +337,7 @@ export default async function Page() {
 
   await prefetchJobsRead(queryClient, sdk, {
     jobId: "aa860051-c411-4709-9685-c1b716df611b",
+    include: "earnings_balance_accounts",
   });
 
   return (
