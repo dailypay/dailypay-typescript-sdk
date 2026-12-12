@@ -110,6 +110,7 @@ async function $do(
       ?.["filter[external_identifiers.primary_identifier]"],
     "filter[organization.id]": payload?.["filter[organization.id]"],
     "filter[person.id]": payload?.["filter[person.id]"],
+    "include": payload?.include,
   });
 
   const headers = new Headers(compactMap({

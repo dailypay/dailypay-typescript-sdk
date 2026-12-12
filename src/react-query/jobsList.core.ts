@@ -48,6 +48,7 @@ export function buildJobsListQuery(
       filterPersonId: request?.filterPersonId,
       filterOrganizationId: request?.filterOrganizationId,
       filterBy: request?.filterBy,
+      include: request?.include,
     }),
     queryFn: async function jobsListQueryFn(ctx): Promise<JobsListQueryData> {
       const sig = combineSignals(
@@ -78,6 +79,7 @@ export function queryKeyJobsList(
     filterPersonId?: string | undefined;
     filterOrganizationId?: string | undefined;
     filterBy?: string | undefined;
+    include?: string | undefined;
   },
 ): QueryKey {
   return ["@dailypay/dailypay", "Jobs", "list", parameters];
