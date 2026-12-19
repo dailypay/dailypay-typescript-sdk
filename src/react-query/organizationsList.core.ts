@@ -41,7 +41,11 @@ export function buildOrganizationsListQuery(
   ) => Promise<OrganizationsListQueryData>;
 } {
   return {
-    queryKey: queryKeyOrganizationsList({ filterBy: request?.filterBy }),
+    queryKey: queryKeyOrganizationsList({
+      filterBy: request?.filterBy,
+      filterName: request?.filterName,
+      filterNameFuzzy: request?.filterNameFuzzy,
+    }),
     queryFn: async function organizationsListQueryFn(
       ctx,
     ): Promise<OrganizationsListQueryData> {
@@ -66,7 +70,11 @@ export function buildOrganizationsListQuery(
 }
 
 export function queryKeyOrganizationsList(
-  parameters: { filterBy?: string | undefined },
+  parameters: {
+    filterBy?: string | undefined;
+    filterName?: string | undefined;
+    filterNameFuzzy?: string | undefined;
+  },
 ): QueryKey {
   return ["@dailypay/dailypay", "Organizations", "list", parameters];
 }

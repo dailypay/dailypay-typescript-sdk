@@ -3,14 +3,13 @@
  */
 
 import { SDKCore } from "../core.js";
-import { encodeSimple } from "../lib/encodings.js";
+import { encodeFormQuery, encodeSimple } from "../lib/encodings.js";
 import { matchStatusCode } from "../lib/http.js";
 import * as M from "../lib/matchers.js";
 import { compactMap } from "../lib/primitives.js";
 import { safeParse } from "../lib/schemas.js";
-import { RequestOptions } from "../lib/sdks.js";
+import { encodePath, RequestOptions } from "../lib/sdks.js";
 import { extractSecurity, resolveGlobalSecurity } from "../lib/security.js";
-import { pathToFunc } from "../lib/url.js";
 import { DailyPayError } from "../models/errors/dailypayerror.js";
 import {
   ConnectionError,
@@ -105,7 +104,15 @@ async function $do(
       charEncoding: "percent",
     }),
   };
-  const path = pathToFunc("/rest/jobs/{job_id}")(pathParams);
+  const pathResult = encodePath("/rest/jobs/{job_id}", pathParams);
+  if (!pathResult.ok) {
+    return [pathResult, { status: "invalid" }];
+  }
+  const path = pathResult.value;
+
+  const query = encodeFormQuery({
+    "include": payload.include,
+  });
 
   const headers = new Headers(compactMap({
     Accept: "application/vnd.api+json",
@@ -150,6 +157,7 @@ async function $do(
     baseURL: options?.serverURL,
     path: path,
     headers: headers,
+    query: query,
     body: body,
     userAgent: client._options.userAgent,
     timeoutMs: options?.timeoutMs || client._options.timeoutMs || -1,
