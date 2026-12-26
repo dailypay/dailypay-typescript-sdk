@@ -104,6 +104,8 @@ async function $do(
 
   const query = encodeFormQuery({
     "filter": payload?.["filter-by"],
+    "filter[name]": payload?.["filter[name]"],
+    "filter[name][fuzzy]": payload?.["filter[name][fuzzy]"],
   });
 
   const headers = new Headers(compactMap({

@@ -157,7 +157,10 @@ const sdk = new SDK({
 });
 
 async function run() {
-  const result = await sdk.organizations.list({});
+  const result = await sdk.organizations.list({
+    filterName: "DailyPay",
+    filterNameFuzzy: "dailpay",
+  });
 
   console.log(result);
 }
@@ -187,7 +190,10 @@ const sdk = new SDKCore({
 });
 
 async function run() {
-  const res = await organizationsList(sdk, {});
+  const res = await organizationsList(sdk, {
+    filterName: "DailyPay",
+    filterNameFuzzy: "dailpay",
+  });
   if (res.ok) {
     const { value: result } = res;
     console.log(result);
