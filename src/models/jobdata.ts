@@ -3,8 +3,12 @@
  */
 
 import * as z from "zod/v3";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
+import {
+  AccountResource,
+  AccountResource$inboundSchema,
+} from "./accountresource.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 import { JobResource, JobResource$inboundSchema } from "./jobresource.js";
 
@@ -16,13 +20,17 @@ export type JobData = {
    * A job describes the financial relationship between a person and an organization.
    */
   data: JobResource;
+  included?: Array<AccountResource> | undefined;
 };
 
 /** @internal */
 export const JobData$inboundSchema: z.ZodType<JobData, z.ZodTypeDef, unknown> =
-  z.object({
-    data: JobResource$inboundSchema,
-  });
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      data: JobResource$inboundSchema,
+      included: z.array(AccountResource$inboundSchema).optional(),
+    })
+  );
 
 export function jobDataFromJSON(
   jsonString: string,
