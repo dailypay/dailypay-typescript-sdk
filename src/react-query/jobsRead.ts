@@ -100,7 +100,7 @@ export function useJobsReadSuspense(
 
 export function setJobsReadData(
   client: QueryClient,
-  queryKeyBase: [jobId: string],
+  queryKeyBase: [jobId: string, parameters: { include?: string | undefined }],
   data: JobsReadQueryData,
 ): JobsReadQueryData | undefined {
   const key = queryKeyJobsRead(...queryKeyBase);
@@ -110,7 +110,9 @@ export function setJobsReadData(
 
 export function invalidateJobsRead(
   client: QueryClient,
-  queryKeyBase: TupleToPrefixes<[jobId: string]>,
+  queryKeyBase: TupleToPrefixes<
+    [jobId: string, parameters: { include?: string | undefined }]
+  >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {
   return client.invalidateQueries({

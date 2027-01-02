@@ -108,7 +108,13 @@ export function useOrganizationsListSuspense(
 
 export function setOrganizationsListData(
   client: QueryClient,
-  queryKeyBase: [parameters: { filterBy?: string | undefined }],
+  queryKeyBase: [
+    parameters: {
+      filterBy?: string | undefined;
+      filterName?: string | undefined;
+      filterNameFuzzy?: string | undefined;
+    },
+  ],
   data: OrganizationsListQueryData,
 ): OrganizationsListQueryData | undefined {
   const key = queryKeyOrganizationsList(...queryKeyBase);
@@ -119,7 +125,11 @@ export function setOrganizationsListData(
 export function invalidateOrganizationsList(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [parameters: { filterBy?: string | undefined }]
+    [parameters: {
+      filterBy?: string | undefined;
+      filterName?: string | undefined;
+      filterNameFuzzy?: string | undefined;
+    }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

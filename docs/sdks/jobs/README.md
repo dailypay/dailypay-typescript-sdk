@@ -39,6 +39,7 @@ const sdk = new SDK({
 async function run() {
   const result = await sdk.jobs.read({
     jobId: "aa860051-c411-4709-9685-c1b716df611b",
+    include: "earnings_balance_accounts",
   });
 
   console.log(result);
@@ -71,6 +72,7 @@ const sdk = new SDKCore({
 async function run() {
   const res = await jobsRead(sdk, {
     jobId: "aa860051-c411-4709-9685-c1b716df611b",
+    include: "earnings_balance_accounts",
   });
   if (res.ok) {
     const { value: result } = res;
@@ -397,6 +399,7 @@ async function run() {
     filterExternalIdentifiersGroup: "12345",
     filterPersonId: "aa860051-c411-4709-9685-c1b716df611b",
     filterOrganizationId: "f0b30634-108c-439c-a8c1-c6a91197f022",
+    include: "earnings_balance_accounts",
   });
 
   console.log(result);
@@ -433,6 +436,7 @@ async function run() {
     filterExternalIdentifiersGroup: "12345",
     filterPersonId: "aa860051-c411-4709-9685-c1b716df611b",
     filterOrganizationId: "f0b30634-108c-439c-a8c1-c6a91197f022",
+    include: "earnings_balance_accounts",
   });
   if (res.ok) {
     const { value: result } = res;

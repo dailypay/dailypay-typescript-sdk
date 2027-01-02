@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as models from "../index.js";
@@ -43,6 +43,14 @@ export type ListJobsRequest = {
    * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
    */
   filterBy?: string | undefined;
+  /**
+   * A comma-separated list of related resources to add to the response.
+   *
+   * @remarks
+   *
+   * The supported value is `earnings_balance_accounts`, which adds the earnings balance account of each job's person to `included`. A person with no earnings balance account is left out. Other values are ignored.
+   */
+  include?: string | undefined;
 };
 
 export type ListJobsResponse = {
@@ -61,6 +69,7 @@ export type ListJobsRequest$Outbound = {
   "filter[person.id]"?: string | undefined;
   "filter[organization.id]"?: string | undefined;
   "filter-by"?: string | undefined;
+  include?: string | undefined;
 };
 
 /** @internal */
@@ -68,25 +77,28 @@ export const ListJobsRequest$outboundSchema: z.ZodType<
   ListJobsRequest$Outbound,
   z.ZodTypeDef,
   ListJobsRequest
-> = z.object({
-  filterExternalIdentifiersPrimaryIdentifier: z.string().optional(),
-  filterExternalIdentifiersEmployeeId: z.string().optional(),
-  filterExternalIdentifiersGroup: z.string().optional(),
-  filterPersonId: z.string().optional(),
-  filterOrganizationId: z.string().optional(),
-  filterBy: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    filterExternalIdentifiersPrimaryIdentifier:
-      "filter[external_identifiers.primary_identifier]",
-    filterExternalIdentifiersEmployeeId:
-      "filter[external_identifiers.employee_id]",
-    filterExternalIdentifiersGroup: "filter[external_identifiers.group]",
-    filterPersonId: "filter[person.id]",
-    filterOrganizationId: "filter[organization.id]",
-    filterBy: "filter-by",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    filterExternalIdentifiersPrimaryIdentifier: z.string().optional(),
+    filterExternalIdentifiersEmployeeId: z.string().optional(),
+    filterExternalIdentifiersGroup: z.string().optional(),
+    filterPersonId: z.string().optional(),
+    filterOrganizationId: z.string().optional(),
+    filterBy: z.string().optional(),
+    include: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      filterExternalIdentifiersPrimaryIdentifier:
+        "filter[external_identifiers.primary_identifier]",
+      filterExternalIdentifiersEmployeeId:
+        "filter[external_identifiers.employee_id]",
+      filterExternalIdentifiersGroup: "filter[external_identifiers.group]",
+      filterPersonId: "filter[person.id]",
+      filterOrganizationId: "filter[organization.id]",
+      filterBy: "filter-by",
+    });
+  })
+);
 
 export function listJobsRequestToJSON(
   listJobsRequest: ListJobsRequest,
@@ -99,15 +111,17 @@ export const ListJobsResponse$inboundSchema: z.ZodType<
   ListJobsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: models.HTTPMetadata$inboundSchema,
-  JobsData: models.JobsData$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "JobsData": "jobsData",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: models.HTTPMetadata$inboundSchema,
+    JobsData: models.JobsData$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "JobsData": "jobsData",
+    });
+  })
+);
 
 export function listJobsResponseFromJSON(
   jsonString: string,
