@@ -4,7 +4,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { safeParse } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as models from "../index.js";
@@ -23,6 +23,14 @@ export type ListOrganizationsRequest = {
    * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
    */
   filterBy?: string | undefined;
+  /**
+   * Limit the results to organizations whose name matches, ignoring case. Separate several values with commas to match any of them. A name that itself contains a comma can only be matched with %. A value ending with % matches names that start with the rest, one starting with % matches names that end with it, and one wrapped in % (such as %acme%) matches names that contain it. Send % URL-encoded as %25.
+   */
+  filterName?: string | undefined;
+  /**
+   * Limit the results to organizations whose name contains text close to the value, ignoring case and punctuation. One edit (a character added, dropped or changed) is tolerated for every four letters or digits of the value. The value can be at most 100 characters long, spaces and punctuation included.
+   */
+  filterNameFuzzy?: string | undefined;
 };
 
 export type ListOrganizationsResponse = {
@@ -36,6 +44,8 @@ export type ListOrganizationsResponse = {
 /** @internal */
 export type ListOrganizationsRequest$Outbound = {
   "filter-by"?: string | undefined;
+  "filter[name]"?: string | undefined;
+  "filter[name][fuzzy]"?: string | undefined;
 };
 
 /** @internal */
@@ -43,13 +53,19 @@ export const ListOrganizationsRequest$outboundSchema: z.ZodType<
   ListOrganizationsRequest$Outbound,
   z.ZodTypeDef,
   ListOrganizationsRequest
-> = z.object({
-  filterBy: z.string().optional(),
-}).transform((v) => {
-  return remap$(v, {
-    filterBy: "filter-by",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    filterBy: z.string().optional(),
+    filterName: z.string().optional(),
+    filterNameFuzzy: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      filterBy: "filter-by",
+      filterName: "filter[name]",
+      filterNameFuzzy: "filter[name][fuzzy]",
+    });
+  })
+);
 
 export function listOrganizationsRequestToJSON(
   listOrganizationsRequest: ListOrganizationsRequest,
@@ -64,15 +80,17 @@ export const ListOrganizationsResponse$inboundSchema: z.ZodType<
   ListOrganizationsResponse,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  HttpMeta: models.HTTPMetadata$inboundSchema,
-  OrganizationsData: models.OrganizationsData$inboundSchema.optional(),
-}).transform((v) => {
-  return remap$(v, {
-    "HttpMeta": "httpMeta",
-    "OrganizationsData": "organizationsData",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    HttpMeta: models.HTTPMetadata$inboundSchema,
+    OrganizationsData: models.OrganizationsData$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "HttpMeta": "httpMeta",
+      "OrganizationsData": "organizationsData",
+    });
+  })
+);
 
 export function listOrganizationsResponseFromJSON(
   jsonString: string,

@@ -39,7 +39,7 @@ export function buildJobsReadQuery(
   queryFn: (context: QueryFunctionContext) => Promise<JobsReadQueryData>;
 } {
   return {
-    queryKey: queryKeyJobsRead(request.jobId),
+    queryKey: queryKeyJobsRead(request.jobId, { include: request.include }),
     queryFn: async function jobsReadQueryFn(ctx): Promise<JobsReadQueryData> {
       const sig = combineSignals(
         ctx.signal,
@@ -61,6 +61,9 @@ export function buildJobsReadQuery(
   };
 }
 
-export function queryKeyJobsRead(jobId: string): QueryKey {
-  return ["@dailypay/dailypay", "Jobs", "read", jobId];
+export function queryKeyJobsRead(
+  jobId: string,
+  parameters: { include?: string | undefined },
+): QueryKey {
+  return ["@dailypay/dailypay", "Jobs", "read", jobId, parameters];
 }

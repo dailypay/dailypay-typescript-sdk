@@ -13,5 +13,5 @@ let value: ErrorUnauthorizedErrorCode = "INVALID_TOKEN";
 ## Values
 
 ```typescript
-"INVALID_TOKEN" | "UNAUTHORIZED"
+"INVALID_TOKEN" | "UNAUTHORIZED" | "UNAUTHORIZED_FILTER_QUERY"
 ```
